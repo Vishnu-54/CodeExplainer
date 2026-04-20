@@ -1,0 +1,257 @@
+{
+  "files": [
+    {
+      "id": "file_xatl7jyz",
+      "name": "tom.java",
+      "path": "tom.java",
+      "language": "java",
+      "size": 9328,
+      "content": "import java.util.*;\r\n\r\nclass tom {\r\n    public static void selectsort(int[] arr, int n) {\r\n        for (int i = 0; i < n; i++) {\r\n            int min = i;\r\n            for (int j = i + 1; j < n; j++) {\r\n                if (arr[min] > arr[j]) {\r\n                    int temp = arr[min];\r\n                    arr[min] = arr[j];\r\n                    arr[j] = temp;\r\n                }\r\n            }\r\n            if (min != i) {\r\n                int temp = arr[i];\r\n                arr[i] = arr[min];\r\n                arr[min] = temp;\r\n            }\r\n        }\r\n    }\r\n\r\n    public static void bubble(int[] arr, int n) {\r\n        for (int i = 0; i < arr.length; i++) {\r\n            for (int j = 0; j < n - i - 1; j++) {\r\n                if (arr[j] > arr[j + 1]) {\r\n                    int temp = arr[j];\r\n                    arr[j] = arr[j + 1];\r\n                    arr[j + 1] = temp;\r\n                }\r\n            }\r\n        }\r\n    }\r\n\r\n    public static void insertion(int[] arr, int n) {\r\n        for (int i = 1; i < n; i++) {\r\n            int j = i;\r\n            while (j > 0 && arr[j] < arr[j - 1]) {\r\n                int temp = arr[j];\r\n                arr[j] = arr[j - 1];\r\n                arr[j - 1] = temp;\r\n                j--;\r\n            }\r\n        }\r\n    }\r\n\r\n    public void nextPermutation(int[] nums) {\r\n        int n = nums.length;\r\n        int index = -1;\r\n        for (int i = n - 1; i > 0; i--) {\r\n            if (nums[i] > nums[i - 1]) {\r\n                index = i;\r\n                break;\r\n            }\r\n        }\r\n        if (index == -1) {\r\n            Arrays.sort(nums);\r\n            return;\r\n        }\r\n        for (int i = n - 1; i > index; i--) {\r\n            if (nums[index] < nums[i]) {\r\n                int temp = nums[index];\r\n                nums[index] = nums[i];\r\n                nums[i] = temp;\r\n                break;\r\n            }\r\n        }\r\n    }\r\n\r\n    public List<Integer> spiralOrder(int[][] mat) {\r\n        List<Integer> res = new ArrayList<>();\r\n        int m = mat.length;\r\n        int n = mat[0].length;\r\n        int sr = 0;\r\n        int sc = 0;\r\n        int er = m - 1;\r\n        int ec = n - 1;\r\n        while (sr <= er && sc <= ec) {\r\n            for (int i = sc; i <= ec; i++) {\r\n                res.add(mat[sr][i]);\r\n            }\r\n            sr++;\r\n            for (int i = sr; i <= er; i++) {\r\n                res.add(mat[i][ec]);\r\n            }\r\n            ec--;\r\n            for (int i = ec; i >= sc; i--) {\r\n                res.add(mat[er][i]);\r\n            }\r\n            er--;\r\n            for (int i = er; i >= sr + 1; i--) {\r\n                res.add(mat[i][sc]);\r\n            }\r\n            sc++;\r\n        }\r\n        return res;\r\n    }\r\n\r\n    public static int inversionCount(int arr[]) {\r\n        // Code Here\r\n        return mergesort(arr, 0, arr.length - 1);\r\n    }\r\n\r\n    public static int mergesort(int[] arr, int left, int right) {\r\n        if (left >= right) {\r\n            return 0;\r\n        }\r\n        int mid = (left + right) / 2;\r\n        int count = 0;\r\n        count += mergesort(arr, left, mid);\r\n        count += mergesort(arr, mid + 1, right);\r\n        count += merge(arr, left, mid, right);\r\n        return count;\r\n    }\r\n\r\n    public static int merge(int[] arr, int left, int mid, int right) {\r\n        int[] temp = new int[right - left + 1];\r\n        int k = 0;\r\n        int i = left;\r\n        int j = mid + 1;\r\n        int cnt = 0;\r\n        while (i <= mid && j <= right) {\r\n            if (arr[i] <= arr[j]) {\r\n                temp[k++] = arr[i++];\r\n            } else {\r\n                temp[k++] = arr[j++];\r\n                cnt += (mid - i + 1);\r\n            }\r\n        }\r\n        while (i <= mid) {\r\n            temp[k++] = arr[i++];\r\n        }\r\n        while (j <= right) {\r\n            temp[k++] = arr[j++];\r\n        }\r\n        for (int p = 0, t = left; t < temp.length; p++, t++) {\r\n            arr[t] = temp[p];\r\n        }\r\n        return cnt;\r\n    }\r\n\r\n    public static int maxProduct(int[] nums) {\r\n        int max = Integer.MIN_VALUE;\r\n        int sum1 = 1;\r\n        int sum2 = 1;\r\n        for (int i = 0; i < nums.length; i++) {\r\n            sum1 *= nums[i];\r\n            sum2 *= nums[nums.length - i - 1];\r\n            if (sum1 == 0) {\r\n                sum1 = 1;\r\n            }\r\n            if (sum2 == 0) {\r\n                sum2 = 1;\r\n            }\r\n            max = Math.max(max, Math.max(sum1, sum2));\r\n        }\r\n        return max;\r\n    }\r\n\r\n    public int[] searchRange(int[] nums, int target) {\r\n        int lb = lb(nums, target);\r\n        int ub = ub(nums, target);\r\n        if (lb == -1 || lb == nums.length || ub == nums.length) {\r\n            return new int[] { -1, -1 };\r\n        }\r\n        return new int[] { lb, ub - 1 };\r\n    }\r\n\r\n    public static int ub(int[] arr, int target) {\r\n        int left = 0;\r\n        int right = arr.length - 1;\r\n        int ans = arr.length;\r\n        while (left <= right) {\r\n            int mid = (left + right) / 2;\r\n            if (arr[mid] > target) {\r\n                ans = mid;\r\n                right = mid - 1;\r\n            } else {\r\n                left = mid + 1;\r\n            }\r\n        }\r\n        return ans;\r\n    }\r\n\r\n    public static int lb(int[] arr, int target) {\r\n        int left = 0;\r\n        int right = arr.length - 1;\r\n        int ans = -1;\r\n        while (left <= right) {\r\n            int mid = (left + right) / 2;\r\n            if (arr[mid] <= target) {\r\n                ans = mid;\r\n                left = mid + 1;\r\n            } else {\r\n                right = mid - 1;\r\n            }\r\n        }\r\n        return ans;\r\n    }\r\n\r\n    public int findMin(int[] nums) {\r\n        return minim(nums, nums.length);\r\n    }\r\n\r\n    public static int minim(int[] nums, int n) {\r\n        int left = 0;\r\n        int right = n - 1;\r\n        int min = Integer.MAX_VALUE;\r\n        while (left <= right) {\r\n            int mid = (left + right) / 2;\r\n            if (nums[left] <= nums[mid]) {\r\n                min = Math.min(min, nums[left]);\r\n                left = mid + 1;\r\n            } else {\r\n                min = Math.min(min, nums[mid]);\r\n                right = mid - 1;\r\n            }\r\n        }\r\n        return min;\r\n    }\r\n\r\n    public int nthRoot(int n, int m) {\r\n        // code here\r\n        int left = 0;\r\n        long pow = 1e6;\r\n        int right = m;\r\n        while (left + right < pow) {\r\n            int mid = (left + right) / 2;\r\n            if (multiply(mid) < m) {\r\n                right = mid;\r\n            } else {\r\n                left = mid;\r\n            }\r\n\r\n        }\r\n        return left;\r\n    }\r\n\r\n    public static int multiply(int n) {\r\n        int res = 1;\r\n        for (int i = 0; i < n; i++) {\r\n            res *= n;\r\n        }\r\n        return res;\r\n    }\r\n\r\n    public int minDays(int[] nums, int m, int k) {\r\n        int left = Integer.MAX_VALUE;\r\n        int right = Integer.MIN_VALUE;\r\n        for (int ele : nums) {\r\n            left = Math.min(min, left);\r\n            right = Math.max(max, right);\r\n        }\r\n        while (left <= right) {\r\n            int mid = (left + right) / 2;\r\n            if (mineat(nums, m, k, mid)) {\r\n                right = mid - 1;\r\n            } else {\r\n                left = mid + 1;\r\n            }\r\n        }\r\n        return left;\r\n    }\r\n\r\n    public static boolean mineat(int[] nums, int m, int k, int h) {\r\n        int res = 0;\r\n        int p = 0;\r\n        for (int i = 0; i < nums.length; i++) {\r\n            if (nums[i] <= h) {\r\n                res++;\r\n            }\r\n            if (res == k) {\r\n                p++;\r\n                res = 0;\r\n            }\r\n        }\r\n        return p <= m;\r\n    }\r\n\r\n    public double findMedianSortedArrays(int[] nums1, int[] nums2) {\r\n        return median(nums1, nums2);\r\n    }\r\n\r\n    public static double median(int[] nums1, int[] nums2) {\r\n        int n1=nums1.length;\r\n        int n2=nums2.length;\r\n        if(n1>n2){\r\n            return median(nums2, nums1)\r\n        }\r\n        int n=n1+n2;\r\n        int left=(n1+n2+1)/2;\r\n        int low=0;\r\n        int high=n1;\r\n        while(low<=high){\r\n            int mid1=(low+high)/2;\r\n            int mid2=left-n1;\r\n            int l1=Integer.MIN_VALUE;int l2=Integer.MIN_VALUE;int r1=Integer.MAX_VALUE;int r2=Integer.MAX_VALUE;\r\n            if(mid1-1>=0){\r\n                l1=nums1[mid1-1];\r\n            }\r\n            if(mid2-1>=0){\r\n                l2=nums2[mid2-1];\r\n            }\r\n            if(mid1<n1){\r\n                r1=nums1[mid1];\r\n            }\r\n            if(mid2<n2){\r\n                r2=nums2[mid2];\r\n            }\r\n            if(l1<=r2 && l2<=r1){\r\n                if(n%2!=0){\r\n                    return (double)Math.max(l1,l2);\r\n                }\r\n                return Math.max(l1,l2)+Math.min(r1,r2)/2.0;\r\n            }else if(l1>r2){\r\n                low=mid1+1;\r\n            }else{\r\n                high=mid1-1;\r\n            }\r\n        }\r\n        return 0;\r\n    }\r\n\r\n    public int reversePairs(int[] nums) {\r\n\r\n    }\r\n\r\n    public static void merge(int[] nums, int left, int mid, int right) {\r\n        int[] temp = new int[right - left + 1];\r\n\r\n    }\r\n\r\n    public static void main(String[] args) {\r\n        int[] arr = { 9, 7, 1, 4, 3, 2, 7, 6, 5 };\r\n        insertion(arr, arr.length);\r\n        for (int ele : arr) {\r\n            System.out.println(ele);\r\n        }\r\n    }\r\n}",
+      "summary": "import java.util.*;\r \r class tom {\r     public static void selectsort(int[] arr, int n) {\r",
+      "uploadedAt": "2026-04-20T08:06:13.289Z",
+      "tags": []
+    },
+    {
+      "id": "file_auth",
+      "name": "authService.ts",
+      "path": "src/services/authService.ts",
+      "language": "typescript",
+      "size": 444,
+      "content": "import jwt from \"jsonwebtoken\";\nimport { userRepository } from \"./userRepository\";\n\nexport async function loginUser(email: string, password: string) {\n  const user = await userRepository.findByEmail(email);\n  if (!user) {\n    throw new Error(\"User not found\");\n  }\n\n  if (user.password !== password) {\n    throw new Error(\"Invalid password\");\n  }\n\n  return jwt.sign({ sub: user.id, role: user.role }, process.env.JWT_SECRET || \"dev-secret\");\n}\n",
+      "summary": "Handles login validation and JWT issuance for the authentication flow.",
+      "uploadedAt": "2026-04-20T06:58:57.966Z",
+      "tags": [
+        "auth",
+        "jwt",
+        "backend"
+      ]
+    },
+    {
+      "id": "file_payment",
+      "name": "PaymentController.java",
+      "path": "backend/api/PaymentController.java",
+      "language": "java",
+      "size": 399,
+      "content": "@RestController\n@RequestMapping(\"/payments\")\npublic class PaymentController {\n    private final PaymentService paymentService;\n\n    @PostMapping(\"/charge\")\n    public ResponseEntity<String> charge(@RequestBody PaymentRequest request) {\n        String status = paymentService.charge(request.getUserId(), request.getAmount(), request.getCardToken());\n        return ResponseEntity.ok(status);\n    }\n}\n",
+      "summary": "Exposes a payment charge endpoint and forwards the request to the service layer.",
+      "uploadedAt": "2026-04-20T06:58:57.966Z",
+      "tags": [
+        "payments",
+        "api",
+        "java"
+      ]
+    },
+    {
+      "id": "file_inventory",
+      "name": "inventory_service.py",
+      "path": "services/inventory_service.py",
+      "language": "python",
+      "size": 247,
+      "content": "def reserve_inventory(item_id: str, quantity: int, db):\n    item = db.get_item(item_id)\n    if item[\"stock\"] < quantity:\n        raise ValueError(\"insufficient stock\")\n    item[\"stock\"] = item[\"stock\"] - quantity\n    db.save(item)\n    return item\n",
+      "summary": "Reserves inventory by mutating stock values after a basic availability check.",
+      "uploadedAt": "2026-04-20T06:58:57.966Z",
+      "tags": [
+        "inventory",
+        "python",
+        "backend"
+      ]
+    },
+    {
+      "id": "file_query",
+      "name": "user_lookup.sql",
+      "path": "db/user_lookup.sql",
+      "language": "sql",
+      "size": 78,
+      "content": "SELECT id, email, role\nFROM users\nWHERE email = :email\nAND deleted_at IS NULL;",
+      "summary": "Queries active user identities by email for downstream auth and account lookups.",
+      "uploadedAt": "2026-04-20T06:58:57.966Z",
+      "tags": [
+        "sql",
+        "users",
+        "query"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "id": "hist_agdm9e0u",
+      "action": "explain",
+      "fileName": "authService.ts",
+      "timestamp": "2026-04-20T08:08:06.995Z",
+      "summary": "Generated beginner explanation for authService.ts.",
+      "detail": "This file is best thought of as a single building block in the project. Handles login validation and JWT issuance for the authentication flow."
+    },
+    {
+      "id": "hist_vr9q8s76",
+      "action": "explain",
+      "fileName": "tom.java",
+      "timestamp": "2026-04-20T08:07:53.646Z",
+      "summary": "Generated deep-dive explanation for tom.java.",
+      "detail": "This file is worth reviewing at the control-flow and failure-path level rather than only by function names. import java.util.*;\r \r class tom {\r     public static void selectsort(int[] arr, int n) {\r"
+    },
+    {
+      "id": "hist_312k953k",
+      "action": "explain",
+      "fileName": "tom.java",
+      "timestamp": "2026-04-20T08:07:30.049Z",
+      "summary": "Generated deep-dive explanation for tom.java.",
+      "detail": "This file is worth reviewing at the control-flow and failure-path level rather than only by function names. import java.util.*;\r \r class tom {\r     public static void selectsort(int[] arr, int n) {\r"
+    },
+    {
+      "id": "hist_n62lknzt",
+      "action": "explain",
+      "fileName": "tom.java",
+      "timestamp": "2026-04-20T08:07:14.290Z",
+      "summary": "Generated deep-dive explanation for tom.java.",
+      "detail": "This file is worth reviewing at the control-flow and failure-path level rather than only by function names. import java.util.*;\r \r class tom {\r     public static void selectsort(int[] arr, int n) {\r"
+    },
+    {
+      "id": "hist_mh885puu",
+      "action": "explain",
+      "fileName": "tom.java",
+      "timestamp": "2026-04-20T08:07:04.707Z",
+      "summary": "Generated deep-dive explanation for tom.java.",
+      "detail": "This file is worth reviewing at the control-flow and failure-path level rather than only by function names. import java.util.*;\r \r class tom {\r     public static void selectsort(int[] arr, int n) {\r"
+    },
+    {
+      "id": "hist_yj8krpip",
+      "action": "explain",
+      "fileName": "tom.java",
+      "timestamp": "2026-04-20T08:07:02.303Z",
+      "summary": "Generated deep-dive explanation for tom.java.",
+      "detail": "This file is worth reviewing at the control-flow and failure-path level rather than only by function names. import java.util.*;\r \r class tom {\r     public static void selectsort(int[] arr, int n) {\r"
+    },
+    {
+      "id": "hist_xpgwfpzy",
+      "action": "explain",
+      "fileName": "tom.java",
+      "timestamp": "2026-04-20T08:06:59.866Z",
+      "summary": "Generated deep-dive explanation for tom.java.",
+      "detail": "This file is worth reviewing at the control-flow and failure-path level rather than only by function names. import java.util.*;\r \r class tom {\r     public static void selectsort(int[] arr, int n) {\r"
+    },
+    {
+      "id": "hist_oli0qjn6",
+      "action": "explain",
+      "fileName": "tom.java",
+      "timestamp": "2026-04-20T08:06:55.248Z",
+      "summary": "Generated deep-dive explanation for tom.java.",
+      "detail": "This file is worth reviewing at the control-flow and failure-path level rather than only by function names. import java.util.*;\r \r class tom {\r     public static void selectsort(int[] arr, int n) {\r"
+    },
+    {
+      "id": "hist_545xnc1q",
+      "action": "explain",
+      "fileName": "tom.java",
+      "timestamp": "2026-04-20T08:06:50.320Z",
+      "summary": "Generated deep-dive explanation for tom.java.",
+      "detail": "This file is worth reviewing at the control-flow and failure-path level rather than only by function names. import java.util.*;\r \r class tom {\r     public static void selectsort(int[] arr, int n) {\r"
+    },
+    {
+      "id": "hist_0kwisdt8",
+      "action": "explain",
+      "fileName": "tom.java",
+      "timestamp": "2026-04-20T08:06:38.192Z",
+      "summary": "Generated beginner explanation for tom.java.",
+      "detail": "This file is best thought of as a single building block in the project. import java.util.*;\r \r class tom {\r     public static void selectsort(int[] arr, int n) {\r"
+    },
+    {
+      "id": "hist_7dccb1rx",
+      "action": "explain",
+      "fileName": "tom.java",
+      "timestamp": "2026-04-20T08:06:35.572Z",
+      "summary": "Generated beginner explanation for tom.java.",
+      "detail": "This file is best thought of as a single building block in the project. import java.util.*;\r \r class tom {\r     public static void selectsort(int[] arr, int n) {\r"
+    },
+    {
+      "id": "hist_giypew4b",
+      "action": "explain",
+      "fileName": "tom.java",
+      "timestamp": "2026-04-20T08:06:30.517Z",
+      "summary": "Generated beginner explanation for tom.java.",
+      "detail": "This file is best thought of as a single building block in the project. import java.util.*;\r \r class tom {\r     public static void selectsort(int[] arr, int n) {\r"
+    },
+    {
+      "id": "hist_rjq1rkie",
+      "action": "explain",
+      "fileName": "tom.java",
+      "timestamp": "2026-04-20T08:06:27.925Z",
+      "summary": "Generated beginner explanation for tom.java.",
+      "detail": "This file is best thought of as a single building block in the project. import java.util.*;\r \r class tom {\r     public static void selectsort(int[] arr, int n) {\r"
+    },
+    {
+      "id": "hist_1v7za20w",
+      "action": "upload",
+      "fileName": "1 file(s)",
+      "timestamp": "2026-04-20T08:06:13.308Z",
+      "summary": "Indexed 1 new repository asset.",
+      "detail": "Added tom.java to the DevPilot workspace."
+    },
+    {
+      "id": "hist_cz4rusyr",
+      "action": "explain",
+      "fileName": "authService.ts",
+      "timestamp": "2026-04-20T08:05:24.309Z",
+      "summary": "Generated interview explanation for authService.ts.",
+      "detail": "This file is a good interview talking point because it shows control flow, boundaries, and risk handling. Handles login validation and JWT issuance for the authentication flow."
+    },
+    {
+      "id": "hist_gfw87w94",
+      "action": "explain",
+      "fileName": "authService.ts",
+      "timestamp": "2026-04-20T08:05:16.705Z",
+      "summary": "Generated beginner explanation for authService.ts.",
+      "detail": "This file is best thought of as a single building block in the project. Handles login validation and JWT issuance for the authentication flow."
+    },
+    {
+      "id": "hist_fioy6q6g",
+      "action": "explain",
+      "fileName": "authService.ts",
+      "timestamp": "2026-04-20T08:05:09.427Z",
+      "summary": "Generated beginner explanation for authService.ts.",
+      "detail": "This file is best thought of as a single building block in the project. Handles login validation and JWT issuance for the authentication flow."
+    },
+    {
+      "id": "hist_1",
+      "action": "upload",
+      "fileName": "Starter repository",
+      "timestamp": "2026-04-19T22:58:57.966Z",
+      "summary": "Seeded 4 repository files for analysis.",
+      "detail": "Repository indexed with TypeScript, Java, Python, and SQL assets."
+    },
+    {
+      "id": "hist_2",
+      "action": "bug-scan",
+      "fileName": "authService.ts",
+      "timestamp": "2026-04-20T02:58:57.966Z",
+      "summary": "Detected password comparison and secret handling risks.",
+      "detail": "Recommended hashing and stronger environment validation."
+    },
+    {
+      "id": "hist_3",
+      "action": "chat",
+      "fileName": "Repository",
+      "timestamp": "2026-04-20T05:28:57.966Z",
+      "summary": "Answered repository architecture summary question.",
+      "detail": "Explained auth, payment, inventory, and SQL lookup boundaries."
+    }
+  ],
+  "chat": [
+    {
+      "id": "chat_1",
+      "role": "assistant",
+      "content": "DevPilot indexed the starter repository. Ask about auth, payments, inventory, or API flow and I’ll retrieve the most relevant files.",
+      "createdAt": "2026-04-20T05:28:57.966Z",
+      "citations": [
+        "src/services/authService.ts",
+        "backend/api/PaymentController.java"
+      ]
+    }
+  ],
+  "docs": null,
+  "settings": {
+    "aiProvider": "heuristic-local",
+    "preferredModel": "devpilot-rag-lite",
+    "darkMode": true,
+    "autoChunk": true,
+    "bugSensitivity": "balanced"
+  }
+}

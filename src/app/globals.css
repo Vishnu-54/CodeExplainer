@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050a14;
+  --foreground: #f7fbff;
+  --card: rgba(10, 17, 31, 0.72);
+  --muted: #8ea1bc;
+  --line: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-heading);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-heading), sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(103, 232, 249, 0.22);
+}
+
+.surface-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.glass-button {
+  @apply inline-flex items-center justify-center rounded-full border border-white/12 bg-white/8 px-5 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:border-cyan-300/25 hover:bg-cyan-400/10;
+}
+
+.primary-button {
+  @apply inline-flex items-center justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:-translate-y-0.5 hover:bg-cyan-100;
+}
+
+.input-shell {
+  @apply w-full rounded-2xl border border-white/10 bg-slate-950/45 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-300/30;
+}
+
+.fade-up {
+  animation: fade-up 0.65s ease both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-shell {
+  @apply rounded-[32px] border border-white/10 bg-white/5 p-5 shadow-[0_40px_120px_-60px_rgba(0,0,0,0.95)] backdrop-blur-xl sm:p-6;
+}
+
+.app-frame {
+  @apply mx-auto w-full max-w-[1680px] px-4 py-4 sm:px-6 sm:py-6 xl:px-8;
+}
+
+.page-gutter {
+  @apply px-1 sm:px-2;
+}
+
+.markdown-output h1,
+.markdown-output h2,
+.markdown-output h3 {
+  @apply mt-5 font-semibold text-white;
+}
+
+.markdown-output p,
+.markdown-output li {
+  @apply mt-2 text-sm leading-7 text-slate-300;
+}
+
+.markdown-output ul,
+.markdown-output ol {
+  @apply list-disc pl-5;
+}
+
+.markdown-output code {
+  @apply rounded bg-white/8 px-1.5 py-0.5 font-mono text-[0.85em] text-cyan-100;
+}
