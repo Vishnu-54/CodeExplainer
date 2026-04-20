@@ -59,6 +59,28 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+## Deployment
+
+### Recommended: Render with Docker
+
+This app includes a production-ready [Dockerfile](/d:/Downloads/finassist%20agent/Dockerfile:1) and [render.yaml](/d:/Downloads/finassist%20agent/render.yaml:1).
+
+1. Push this project to GitHub.
+2. Create a new Web Service on Render.
+3. Point Render to the repository.
+4. Render will detect `render.yaml` and build the Docker image automatically.
+5. Deploy.
+
+If you configure Ollama elsewhere, set `OLLAMA_BASE_URL` in Render environment variables.
+
+### Important persistence note
+
+The current MVP stores repository data in `storage/devpilot-db.json`. In Docker or Render this is container-local storage, so data can reset on restart or redeploy. For durable production persistence, move this layer to SQLite on a disk volume or a managed database.
+
+### Netlify note
+
+Netlify is not the best target for this version because DevPilot uses server routes plus local file-backed storage. Render is the cleaner deployment path for the current architecture.
+
 ## Demo Flow
 
 1. Open the landing page.
